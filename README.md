@@ -46,9 +46,13 @@ Leadership profiles are data-driven in `src/data/site.ts`. Article samples are s
 
 ## Enquiry form email delivery
 
-Both enquiry forms use React Hook Form and Zod validation, show field-level errors and loading/success/error states, and include a honeypot. To email submissions through FormSubmit, set `VITE_LEAD_ENDPOINT` to `https://formsubmit.co/ajax/<inbox-email>` in `.env.local` for local development. The browser sends a URL-encoded request to avoid an extra cross-origin preflight and stops waiting after eight seconds; a timeout is indeterminate, so check the inbox before retrying. The first submission requires the inbox owner to confirm FormSubmit’s activation email. For GitHub Pages builds, add a repository Actions secret named `VITE_LEAD_ENDPOINT` with the same endpoint; without it, submissions remain disabled.
+Both enquiry forms validate entries, show loading/success/error states, and include a honeypot. GitHub Pages builds now send enquiries through FormSubmit to the repository owner's public GitHub email, so no additional endpoint secret is needed for the default inbox. To use a different inbox, add a repository Actions secret named `VITE_LEAD_ENDPOINT` with the value `https://formsubmit.co/ajax/<inbox-email>`; the secret overrides the default. For local development, set `VITE_LEAD_ENDPOINT` in `.env.local`.
 
-The endpoint is visible to site visitors and must not contain credentials. FormSubmit receives enquiry data to deliver it by email; review its privacy and retention terms before publishing. The privacy and terms pages are drafts and need qualified review before publication.
+The browser sends a URL-encoded request to avoid an extra cross-origin preflight and stops waiting after eight seconds; a timeout is indeterminate, so check the inbox before submitting again. FormSubmit requires the inbox owner to confirm its activation email on first use. The endpoint is visible to site visitors and must not contain credentials. FormSubmit receives enquiry data, so review its privacy and retention terms before publishing. The privacy and terms pages are drafts and need qualified review before publication.
+
+## Deploy to GitHub Pages
+
+The `.github/workflows/pages.yml` workflow builds and deploys to GitHub Pages on pushes to `main` and can also be started manually from **Actions**. The production site is published at `https://balinateja13-dot.github.io/TOZIVA/`. The build uses the configured FormSubmit endpoint described above. To route enquiries to a different inbox, set the `VITE_LEAD_ENDPOINT` Actions secret.
 
 ## Deploy to Vercel with GitHub Actions
 
