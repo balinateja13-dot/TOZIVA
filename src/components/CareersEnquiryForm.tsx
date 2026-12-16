@@ -46,7 +46,7 @@ export function CareersEnquiryForm() {
       {errors.consent && <span className="field-error" role="alert">{errors.consent.message}</span>}
       <label className="honeypot" aria-hidden="true">Leave this field empty<input tabIndex={-1} autoComplete="off" {...register("fax")} /></label>
       <button className="button button-navy" type="submit" disabled={isSubmitting}>{isSubmitting ? <><LoaderCircle className="spin" size={17} /> Sending…</> : <>Send an enquiry <ArrowRight size={17} /></>}</button>
-      <p className="form-footnote">We are not listing unconfirmed vacancies. This form is for an introductory enquiry and is not an application to an open role.</p>
+      <p className="form-footnote">We are not listing unconfirmed vacancies. This form is for an introductory enquiry, not an application to an open role. Details are shared with FormSubmit to deliver your message to TOZIVA Group by email.</p>
       {status && <p className={`form-status form-status-${status.kind}`} role={status.kind === "error" ? "alert" : "status"} aria-live="polite">{status.message}</p>}
     </form>
   );

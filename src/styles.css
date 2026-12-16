@@ -413,6 +413,10 @@ em { color: var(--gold); font-weight: 500; }
 .form-field input:focus, .form-field select:focus, .form-field textarea:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(201,164,92,.13); }
 .form-field [aria-invalid="true"], .consent-row [aria-invalid="true"] { border-color: #a63c31; }
 .field-error { color: #9c2f2c; font-size: 9px; font-weight: 500; }
+.service-help { padding: 10px 12px; border-left: 2px solid var(--gold); color: var(--muted); background: rgba(17,29,48,.035); font-size: 9px; font-weight: 400; }
+.service-help p { margin: 0 0 5px; }
+.service-help strong { color: var(--ink); }
+.service-help ul { display: grid; gap: 3px; margin: 4px 0 0; padding-left: 15px; }
 .consent-row { display: flex; align-items: flex-start; gap: 10px; margin: 18px 0 5px; color: var(--muted); font-size: 9px; line-height: 1.5; }
 .consent-row input { flex: 0 0 auto; width: 15px; height: 15px; margin: 1px 0 0; accent-color: var(--gold-deep); }
 .honeypot { position: absolute !important; width: 1px !important; height: 1px !important; overflow: hidden !important; clip: rect(0,0,0,0) !important; white-space: nowrap !important; }

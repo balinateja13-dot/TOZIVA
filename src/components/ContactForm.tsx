@@ -3,7 +3,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { ArrowRight, LoaderCircle } from "lucide-react";
 import { services } from "../data/services";
-import { contactSchema, type ContactFormInput, type ContactFormValues } from "../schemas/contact";
+import { contactBudgetRanges, contactSchema, type ContactFormInput, type ContactFormValues } from "../schemas/contact";
 import { submitLead } from "../services/leadService";
 
 type SubmissionState =
@@ -19,8 +19,6 @@ const categories = [
   "Other",
 ];
 
-const budgets = ["Under $10,000", "$10,000–$50,000", "$50,000–$100,000", "Over $100,000", "Prefer not to say"];
-
 function FieldError({ message }: { message?: string }) {
   return message ? <span className="field-error" role="alert">{message}</span> : null;
 }
@@ -31,6 +29,7 @@ export function ContactForm() {
     register,
     handleSubmit,
     reset,
+    watch,
     formState: { errors, isSubmitting },
   } = useForm<ContactFormInput, undefined, ContactFormValues>({
     resolver: zodResolver(contactSchema),
@@ -47,6 +46,8 @@ export function ContactForm() {
       fax: "",
     },
   });
+  const selectedServiceTitle = watch("serviceRequired");
+  const selectedService = services.find(service => service.title === selectedServiceTitle);
 
   const onSubmit = async (values: ContactFormValues) => {
     setSubmission({ kind: "idle", message: "" });
@@ -106,6 +107,20 @@ export function ContactForm() {
             <option value="Not sure yet">Not sure yet</option>
           </select>
           <FieldError message={errors.serviceRequired?.message} />
+          {selectedService && (
+            <div className="service-help" aria-live="polite">
+              <p>{selectedService.shortDescription}</p>
+              <strong>How we help</strong>
+              <ul>
+                {selectedService.capabilities.slice(0, 3).map(capability => <li key={capability}>{capability}</li>)}
+              </ul>
+            </div>
+          )}
+          {selectedServiceTitle === "Not sure yet" && (
+            <div className="service-help" aria-live="polite">
+              <p>Tell us about your goals and we’ll help identify the right service and next steps.</p>
+            </div>
+          )}
         </label>
         <label className="form-field form-field-wide">
           <span>Project description <b>*</b></span>
@@ -113,10 +128,10 @@ export function ContactForm() {
           <FieldError message={errors.projectDescription?.message} />
         </label>
         <label className="form-field form-field-wide">
-          <span>Budget range <small>(optional)</small></span>
+          <span>Budget range <small>(optional, INR ₹)</small></span>
           <select aria-invalid={Boolean(errors.budgetRange)} {...register("budgetRange")}>
             <option value="">Choose if you know</option>
-            {budgets.map(budget => <option key={budget} value={budget}>{budget}</option>)}
+            {contactBudgetRanges.map(budget => <option key={budget} value={budget}>{budget}</option>)}
           </select>
           <FieldError message={errors.budgetRange?.message} />
         </label>
@@ -133,7 +148,7 @@ export function ContactForm() {
       <button className="button button-navy" type="submit" disabled={isSubmitting}>
         {isSubmitting ? <><LoaderCircle className="spin" size={17} /> Sending…</> : <>Send enquiry <ArrowRight size={17} aria-hidden="true" /></>}
       </button>
-      <p className="form-footnote">Your details are used only to respond to this enquiry. The submission endpoint is configured by the site owner.</p>
+      <p className="form-footnote">Your details are shared with FormSubmit to deliver this enquiry to TOZIVA Group by email and are used to respond to you.</p>
       {submission.message && (
         <p className={`form-status form-status-${submission.kind}`} role={submission.kind === "error" ? "alert" : "status"} aria-live="polite">
           {submission.message}

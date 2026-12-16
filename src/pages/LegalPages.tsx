@@ -13,7 +13,7 @@ export function PrivacyPolicyPage() {
           <h2>Information you provide</h2>
           <p>The website’s enquiry forms request information such as your name, email address, organization and project details. The site does not store form submissions in the browser.</p>
           <h2>How enquiries are transmitted</h2>
-          <p>Form submission is disabled until the site owner configures a secure endpoint in <code>VITE_LEAD_ENDPOINT</code>. Once configured, the form sends the submitted details to that endpoint over HTTPS. The operator, storage location and retention period must be documented here before the form is enabled.</p>
+          <p>When configured, the forms send submitted details over HTTPS to FormSubmit, which forwards the enquiry to TOZIVA Group by email. Review FormSubmit’s privacy terms and document its processing, storage location and retention period here before publication.</p>
           <h2>Cookies and analytics</h2>
           <p>This site does not add analytics unless a measurement ID is explicitly configured. Before enabling analytics or other tracking, update this policy with the relevant providers and consent requirements.</p>
           <h2>Your choices</h2>

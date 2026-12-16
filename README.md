@@ -44,17 +44,24 @@ Copy `.env.example` to `.env.local` and set only verified public values. `VITE_P
 
 Leadership profiles are data-driven in `src/data/site.ts`. Article samples are stored in `src/data/articles.ts` and explicitly marked illustrative until reviewed and approved.
 
-## Enquiry form backend
+## Enquiry form email delivery
 
-Both enquiry forms use React Hook Form and Zod validation, show field-level errors and loading/success/error states, and include a honeypot. Submission requires an HTTPS endpoint configured with `VITE_LEAD_ENDPOINT`; no lead is sent or stored when it is unset. The default configuration therefore displays a clear “not configured” error after valid input.
+Both enquiry forms use React Hook Form and Zod validation, show field-level errors and loading/success/error states, and include a honeypot. To email submissions through FormSubmit, set `VITE_LEAD_ENDPOINT` to `https://formsubmit.co/ajax/<inbox-email>` in `.env.local` for local development. The browser sends a URL-encoded request to avoid an extra cross-origin preflight and stops waiting after eight seconds; a timeout is indeterminate, so check the inbox before retrying. The first submission requires the inbox owner to confirm FormSubmit’s activation email. For GitHub Pages builds, add a repository Actions secret named `VITE_LEAD_ENDPOINT` with the same endpoint; without it, submissions remain disabled.
 
-The endpoint should validate the submitted schema again on the server, apply rate limiting and spam controls, store or deliver data securely, and define retention/access policies. The browser request omits credentials and never includes a privileged key. Test the configured endpoint end-to-end before representing the forms as live. The privacy and terms pages are drafts and need qualified review before publication.
+The endpoint is visible to site visitors and must not contain credentials. FormSubmit receives enquiry data to deliver it by email; review its privacy and retention terms before publishing. The privacy and terms pages are drafts and need qualified review before publication.
 
-## Deployment with GitHub Pages
+## Deploy to Vercel with GitHub Actions
 
-The `.github/workflows/deploy.yml` workflow builds the site and publishes `dist/` to GitHub Pages whenever changes are pushed to `main`, or when manually triggered from the Actions tab. It configures Vite and React Router for the repository’s Pages subpath, emits `404.html`, and generates canonical URLs and a sitemap using the standard `https://<owner>.github.io/<repository>` address.
+The `.github/workflows/deploy.yml` workflow builds and deploys this Vite SPA to Vercel. Pushes to the GitHub repository’s default branch create production deployments; pushes to other branches create preview deployments. The `vercel.json` rewrite supports direct links to React Router routes.
 
-Enable **Settings → Pages → Build and deployment → GitHub Actions** if it is not already enabled. GitHub Pages must be available for the repository’s visibility and account plan. After the first successful workflow run, the deployment URL appears in the Pages settings and the workflow summary.
+One-time setup:
+
+1. Create a Vercel project for this repository. Set the framework preset to Vite, the build command to `npm run build`, and the output directory to `dist`. If you connect the repository to Vercel, disable automatic Git deployments to avoid duplicate deployments; this workflow handles them.
+2. Add these GitHub repository Actions secrets: `VERCEL_TOKEN`, `VERCEL_ORG_ID`, and `VERCEL_PROJECT_ID`. Create a token in Vercel account settings; find the organization and project IDs in project settings or `.vercel/project.json` after running `vercel link`.
+3. Add Vercel project environment variables for `VITE_PUBLIC_SITE_URL` (the production `https://<project>.vercel.app` URL or your custom domain) and `VITE_LEAD_ENDPOINT` (the verified FormSubmit endpoint), for Production and Preview as appropriate.
+4. Push to the default branch. The deployment URL is printed in the **Actions** run log; Vercel also provides a public `*.vercel.app` URL. Add a custom domain from the Vercel project’s **Settings → Domains** if desired.
+
+The Vercel project environment must contain any required `VITE_` variables because the frontend is built in GitHub Actions. These values are included in browser code; do not put credentials in them.
 
 ## Project structure
 

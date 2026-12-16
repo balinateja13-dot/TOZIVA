@@ -1,5 +1,13 @@
 import { z } from "zod";
 
+export const contactBudgetRanges = [
+  "Under ₹10 lakh",
+  "₹10–50 lakh",
+  "₹50 lakh–₹1 crore",
+  "Over ₹1 crore",
+  "Prefer not to say",
+] as const;
+
 export const contactSchema = z.object({
   name: z.string().trim().min(2, "Please enter your name."),
   email: z.email("Enter a valid email address."),
@@ -21,7 +29,7 @@ export const contactSchema = z.object({
     { error: "Choose a service or select “Not sure yet”." },
   ),
   projectDescription: z.string().trim().min(20, "Add at least 20 characters about your project.").max(4000, "Keep your description under 4,000 characters."),
-  budgetRange: z.enum(["", "Under $10,000", "$10,000–$50,000", "$50,000–$100,000", "Over $100,000", "Prefer not to say"]).optional().default(""),
+  budgetRange: z.enum(["", ...contactBudgetRanges]).optional().default(""),
   consent: z.boolean().refine(value => value, "Consent is required before we can respond."),
   fax: z.string().max(0, "This field must remain empty.").optional().default(""),
 });
